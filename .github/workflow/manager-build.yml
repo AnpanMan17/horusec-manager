@@ -1,0 +1,42 @@
+name: Build Horusec Manager
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - "manager/**"
+      - ".github/workflows/manager-build.yml"
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: manager
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Setup Node 16
+        uses: actions/setup-node@v4
+        with:
+          node-version: "16.x"
+          cache: "yarn"
+          cache-dependency-path: manager/yarn.lock
+
+      - name: Install deps
+        run: yarn install --frozen-lockfile
+
+      - name: Build (optimized)
+        env:
+          # URL de tu API (ajústala si no usás 8000)
+          NEXT_PUBLIC_HORUSEC_API_URL: http://localhost:8000
+          REACT_APP_HORUSEC_API_URL: http://localhost:8000
+          NODE_OPTIONS: --max-old-space-size=6144
+          GENERATE_SOURCEMAP: "false"
+          CI: "false"
+        run: yarn build
+
+      - name: Upload artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: manager-build
+          path: manager/build
