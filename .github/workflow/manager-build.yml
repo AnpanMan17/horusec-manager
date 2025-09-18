@@ -28,8 +28,8 @@ jobs:
       - name: Build (optimized)
         env:
           # URL de tu API (ajústala si no usás 8000)
-          NEXT_PUBLIC_HORUSEC_API_URL: http://localhost:8000
-          REACT_APP_HORUSEC_API_URL: http://localhost:8000
+          NEXT_PUBLIC_HORUSEC_API_URL: http://localhost:8080
+          REACT_APP_HORUSEC_API_URL: http://localhost:8080
           NODE_OPTIONS: --max-old-space-size=6144
           GENERATE_SOURCEMAP: "false"
           CI: "false"
